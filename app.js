@@ -118,6 +118,11 @@
         utterance.rate = 1;
         utterance.pitch = 1;
         utterance.volume = 1;
+        const danielVoice = (window.speechSynthesis.getVoices?.() || []).find(
+          (voice) => voice.voiceURI === 'com.apple.voice.compact.en-GB.Daniel'
+        );
+        if (!danielVoice) { this.stop(); UI.toast('Daniel (British English) is unavailable on this device.'); return false; }
+        utterance.voice = danielVoice;
         utterance.onend = () => this.stop();
         utterance.onerror = (event) => {
           if (!event || !["canceled", "interrupted"].includes(event.error)) {
